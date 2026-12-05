@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import planta from './planta.json';
 import { px, caminhoContinuo, caminhoDeTrechos, porta, janela, VIEWBOX } from './planta-svg';
@@ -55,6 +56,60 @@ const secoes = planta.comodos.filter((c) => links[c.id]).map((c) => ({ ...c, ...
 const outros = planta.comodos.filter((c) => !links[c.id]).map((c) => ({ id: c.id, ...retangulo(c) }));
 const portas = planta.portas.map((p) => ({ id: p.id, ...porta(p) }));
 const trecho = ({ de, ate }) => [de, ate];
+
+// Os três projetos que aparecem em cards logo abaixo da demo, para quem não clica na planta
+const destaques = [
+  {
+    nome: 'Simulador de Financiamento',
+    resumo: 'O simulador que eu uso no plantão. Dinheiro em centavos inteiros e mais de 390 testes.',
+    tags: ['React', 'TypeScript', 'Vitest', 'Playwright'],
+    href: '/projetos/simulador',
+    imagem: '/projetos/simulador-uso.jpg',
+    largura: 800,
+    altura: 600,
+  },
+  {
+    nome: 'Place Brokers',
+    resumo: 'O sistema de uma imobiliária real de Recife, em equipe. Fiquei com a área do corretor.',
+    tags: ['React', 'Node.js', 'Supabase'],
+    href: '/projetos/place-brokers',
+    imagem: '/place-brokers-empreendimentos.jpg',
+    largura: 1512,
+    altura: 785,
+  },
+  {
+    nome: 'CashFlow',
+    resumo: 'API com login JWT e segurança guiada pelo OWASP, com uma falha real achada e fechada.',
+    tags: ['React', 'TypeScript', 'C# e .NET'],
+    href: '/projetos/cashflow',
+    imagem: '/projetos/cashflow-uso.jpg',
+    largura: 942,
+    altura: 576,
+  },
+];
+
+function CardProjeto({ projeto }) {
+  return (
+    <li>
+      <Link href={projeto.href} className="card-projeto">
+        <span className="imagem-projeto block">
+          <Image
+            src={projeto.imagem}
+            alt=""
+            width={projeto.largura}
+            height={projeto.altura}
+            sizes="(max-width: 768px) 100vw, 340px"
+            className="w-full h-auto aspect-[4/3] object-cover object-top"
+          />
+        </span>
+        <span className="block text-xl font-bold mt-4">{projeto.nome}</span>
+        <span className="block text-[color:var(--tinta-suave)] mt-1">{projeto.resumo}</span>
+        <span className="estreito block text-sm font-semibold mt-3">{projeto.tags.join(' / ')}</span>
+        <span className="link-texto inline-block mt-3">Ler o estudo de caso</span>
+      </Link>
+    </li>
+  );
+}
 
 function Planta() {
   return (
@@ -143,7 +198,8 @@ export default function Home() {
         <div className="md:self-end">
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-6">João Victor Varela</h1>
           <p className="text-lg sm:text-xl text-[color:var(--tinta-suave)] max-w-xl md:mb-4">
-            Desenvolvo com React, TypeScript e C# com .NET, e estudo Sistemas para Internet na Unicap.
+            Procuro estágio full stack em Recife. Desenvolvo com TypeScript, React e Node, e estudo Sistemas
+            para Internet na Unicap.
           </p>
         </div>
 
@@ -170,8 +226,20 @@ export default function Home() {
         <DemoSimulador />
       </div>
 
+      <section className="bloco mt-14" aria-labelledby="titulo-destaques">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="titulo-destaques" className="text-2xl font-extrabold">Projetos em destaque</h2>
+          <Link href="/projetos" className="link-texto">Ver todos os projetos</Link>
+        </div>
+        <ul className="grid md:grid-cols-3 gap-8 mt-6">
+          {destaques.map((projeto) => (
+            <CardProjeto key={projeto.nome} projeto={projeto} />
+          ))}
+        </ul>
+      </section>
+
       <div className="cota-linha mt-14" aria-hidden="true" />
-      <dl className="legenda grid sm:grid-cols-3 gap-8 pt-8">
+      <dl className="legenda grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
         <div>
           <dt className="text-xl">Agora</dt>
           <dd>
@@ -184,9 +252,13 @@ export default function Home() {
           <dd>Sistemas para Internet na Unicap, com conclusão em julho de 2027.</dd>
         </div>
         <div>
+          <dt className="text-xl">Comunidade</dt>
+          <dd>Formação ServiceNow da EY no Embarque Digital, com projeto apresentado em dezembro de 2026.</dd>
+        </div>
+        <div>
           <dt className="text-xl">Procurando</dt>
           <dd>
-            Estágio em desenvolvimento, em Recife.{' '}
+            Estágio full stack, em Recife.{' '}
             <a href="mailto:joaovictorvarela321@gmail.com" className="link-texto">Fale comigo</a>
           </dd>
         </div>

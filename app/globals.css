@@ -338,6 +338,19 @@ a { color: inherit; }
   background: var(--piso-comodo, var(--porcelanato));
 }
 
+/* Card de projeto na home: o print sobe um pouco e o título ganha o marca-texto no mouse ou no foco */
+.card-projeto { display: block; text-decoration: none; color: inherit; }
+.card-projeto .imagem-projeto { transition: transform 0.2s ease; }
+.card-projeto:hover .imagem-projeto,
+.card-projeto:focus-visible .imagem-projeto { transform: translateY(-3px); }
+.card-projeto:hover .link-texto,
+.card-projeto:focus-visible .link-texto { color: var(--tinta); background: var(--sol); }
+@media (prefers-reduced-motion: reduce) {
+  .card-projeto .imagem-projeto { transition: none; }
+  .card-projeto:hover .imagem-projeto,
+  .card-projeto:focus-visible .imagem-projeto { transform: none; }
+}
+
 /* Foto da página Sobre, com a mesma borda dos prints de projeto */
 .foto-perfil {
   display: block;

@@ -6,6 +6,8 @@ Direção escolhida: **da planta à maquete**. A rolagem conta o que acontece no
 
 **Decisão de 23/11/2026:** movimento só em 2D e a serviço da leitura. Entraram três peças: a cota de leitura na lateral dos estudos de caso (telas a partir de 1200 px), a ficha com os números do projeto contando até o valor uma vez, quando aparece, e a parcela da demo rolando até o novo valor. As três respeitam o movimento reduzido e o leitor de tela recebe sempre o valor final. Na home, o mouse sobre um cômodo troca a legenda da planta pela prévia do que tem dentro.
 
+**Decisão de 05/12/2026:** a primeira frase da home passa a dizer o objetivo (estágio full stack em Recife) e a stack principal (TypeScript, React e Node). Logo abaixo da demo entram três cards de projeto (Simulador, Place Brokers e CashFlow), para quem passa os olhos sem clicar na planta. A legenda do fim ganha "Comunidade" (Embarque Digital). A foto continua só no cômodo Sobre.
+
 Este arquivo é a referência do projeto. Toda decisão visual nova entra aqui antes de entrar no código.
 
 ## 1. A estratégia antes do visual
